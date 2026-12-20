@@ -2,7 +2,18 @@
 name: CICD
 #specifies the continuous delivery concept, we have to manually trigger this workflow to run
 on:
- workflow_dispatch
+ workflow_dispatch:
+  inputs:
+   environments:
+    description: This is environment value where this workflow runs
+    default: 'dev'
+    required: true
+    type: choice
+    options:
+      - dev
+      - production
+      - staging
+      
 #inside worklow we can have multiple jobs
 jobs:
 #name of the job
