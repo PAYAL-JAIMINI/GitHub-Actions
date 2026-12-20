@@ -1,27 +1,37 @@
+#this is the name of workflow
 name: CICD
+#specifies the continuous delivery concept, we have to manually trigger this workflow to run
 on:
  workflow_dispatch
-
+#inside worklow we can have multiple jobs
 jobs:
+#name of the job
  code:
+#every job needs separate runner , its called parallelism
   runs-on: ubuntu-latest
+#list inside each job is called steps
   steps:
    - name: checkout code 
      run: echo "code clone from github"
 
  build:
+#needs/depends on specofies that each step cannot skip and run the other step, we can update that build needs 
+#code or test needs build step to run the workflow
+  needs: [code]
   runs-on: ubuntu-latest
   steps:
    - name: build docker container
      run: echo "Docker container build"
 
  test:
+  needs: [build]
   runs-on: ubuntu-latest
   steps:
    - name: test the container
      run: echo "testing the container"
 
  deploy:
+  needs: [build,test]
   runs-on: ubuntu-latest
   steps:
    - name: deploy the application
