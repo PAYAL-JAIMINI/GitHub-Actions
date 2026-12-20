@@ -1,11 +1,11 @@
 name: Hello
 on:
   push:
-    Branches:
+    branches:
       - main
 jobs:
   greet:
     runs-on: ubuntu-latest
     steps: 
-    -name: say hello to users 
-     run:echo "hello users"
+    - name: say hello to users 
+      run: echo "hello users"
