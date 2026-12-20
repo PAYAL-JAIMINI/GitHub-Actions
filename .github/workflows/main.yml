@@ -9,3 +9,8 @@ jobs:
     steps: 
     - name: say hello to users 
       run: echo "hello users"
+  Details:
+    runs-on: ubuntu-latest
+    steps:
+    - name: show what is version of python and docker
+      run: docker --version && python --version
