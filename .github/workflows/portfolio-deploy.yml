@@ -22,7 +22,7 @@ jobs:
 
     #get access to portfolio code via pre-built actions
     # clone and checout code where trhis workflow is written
-    - name: code checkout
+    - name: checkout code
       uses: actions/checkoutcode@v4
     
     #setup Git hub pages
