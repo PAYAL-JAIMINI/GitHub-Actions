@@ -11,14 +11,14 @@ permissions:
 
 jobs:
   deploy:
-    runs-on: ubuntu latest
+    runs-on: ubuntu-latest
     
     #if we wnat to get the URL of portfolio website created
     environment:
       name: github-pages
-      url: ${{steps.deployment.outputs.page_url}}
+      url: ${{ steps.deployment.outputs.page_url }}
 
-  steps:
+    steps:
 
     #get access to portfolio code via pre-built actions
     # clone and checout code where trhis workflow is written
@@ -27,7 +27,7 @@ jobs:
     
     #setup Git hub pages
     - name: setup Github pages
-      uses: actions/configure-pages@v4
+      uses: actions/configure-pages@v5
 
     #Static code artificats
     - name: upload static files
