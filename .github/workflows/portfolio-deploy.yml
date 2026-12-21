@@ -31,7 +31,7 @@ jobs:
 
     #Static code artificats
     - name: upload static files
-      uses: actions/upload-page-artifact@v4
+      uses: actions/upload-pages-artifact@v4
     
     #make page live
     - name: Deploy to Github pages
