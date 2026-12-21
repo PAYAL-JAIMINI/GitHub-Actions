@@ -1,4 +1,4 @@
-name: portfolio
+name: Portfolio
 
 on:
   push:
@@ -23,7 +23,7 @@ jobs:
     #get access to portfolio code via pre-built actions
     # clone and checout code where trhis workflow is written
     - name: checkout code
-      uses: actions/checkoutcode@v4
+      uses: actions/checkout@v4
     
     #setup Git hub pages
     - name: setup Github pages
