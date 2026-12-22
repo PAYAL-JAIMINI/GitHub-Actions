@@ -18,7 +18,7 @@ jobs:
               username: ${{ vars.DOCKERHUB_USER }}
               password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-          - name: build and psuh to docker hub
+          - name: build and push to docker hub
             uses: docker/build-push-actions@v6
 
             with:
